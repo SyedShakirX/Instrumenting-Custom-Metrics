@@ -1,0 +1,23 @@
+
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  labels:
+    app: metrics
+    release: prometheus # We  have kube-prometheus-stack installed --> Helm release name is prometheus
+  name: py-service-monitor
+  namespace: monitoring
+spec:
+  jobLabel: job
+  endpoints:
+    - interval: 2s
+      port: web
+      path: /metrics
+  selector:
+    matchLabels:
+      app: metrics #This EXACT label should exist in service.yml
+  namespaceSelector:
+    matchNames:
+      - default 
+                #This tells Prometheus which namespace(s) to look in for Services to scrape.
+                # It must match the namespace where your Service lives, not where Prometheus lives.
