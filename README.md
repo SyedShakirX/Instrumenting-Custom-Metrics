@@ -275,7 +275,7 @@ retention: 30d
 
 ## 📝 License
 
-Your organization's license here.
+MIT License
 
 ---
 
