@@ -4,7 +4,7 @@ metadata:
   name: metrics-service
   namespace: default
   labels:
-    app: metrics       # <--- IMPORTANT for ServiceMonitor
+    app: metrics       # <--- IMPORTANT for ServiceMonitor as well as Service Discovery 
 spec:
   selector:
     app: metrics
